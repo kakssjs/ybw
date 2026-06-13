@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>闫宝文 | 设计师 & 开发者</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-bg: #0a0e17;
+            --secondary-bg: #1a1f2e;
+            --accent-cyan: #00d4ff;
+            --accent-orange: #ff6b35;
+            --accent-blue: #3d5afe;
+            --text-light: #e8eaed;
+            --text-dim: #8892a0;
+            --gradient-1: linear-gradient(135deg, #00d4ff, #3d5afe);
+            --gradient-2: linear-gradient(135deg, #ff6b35, #ff8c42);
+            --glass-bg: rgba(26, 31, 46, 0.8);
+            --border-glow: rgba(0, 212, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 粒子背景 */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: var(--primary-bg);
+        }
+
+        /* 网格线背景 */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glow);
+            padding: 15px 60px;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .typewriter {
+            display: inline-block;
+            color: var(--accent-cyan);
+            border-right: 2px solid var(--accent-cyan);
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--accent-cyan); }
+            50% { border-color: transparent; }
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .tag {
+            padding: 10px 20px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInRight 1s ease;
+        }
+
+        .radar-container {
+            width: 500px;
+            height: 500px;
+            position: relative;
+        }
+
+        .radar-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .radar-skill {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--secondary-bg);
+            border: 2px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .radar-skill:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+            z-index: 10;
+        }
+
+        .radar-skill:nth-child(2) { top: 10%; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+        .radar-skill:nth-child(3) { top: 30%; right: 5%; animation-delay: 0.5s; }
+        .radar-skill:nth-child(4) { bottom: 30%; right: 5%; animation-delay: 1s; }
+        .radar-skill:nth-child(5) { bottom: 10%; left: 50%; transform: translateX(-50%); animation-delay: 1.5s; }
+        .radar-skill:nth-child(6) { bottom: 30%; left: 5%; animation-delay: 2s; }
+        .radar-skill:nth-child(7) { top: 30%; left: 5%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .radar-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+            z-index: 5;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 250px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            transform-origin: left center;
+            animation: scan 4s linear infinite;
+        }
+
+        @keyframes scan {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* 关于我 */
+        .about {
+            padding: 100px 60px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 60px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--gradient-1);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .about-info {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .about-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--accent-cyan);
+        }
+
+        .about-info p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--secondary-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-glow);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        .skills-chart {
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .skill-bar {
+            margin-bottom: 25px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .skill-name {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .skill-percent {
+            color: var(--accent-cyan);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .skill-track {
+            height: 8px;
+            background: var(--secondary-bg);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-out;
+            position: relative;
+        }
+
+        .skill-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        /* 技能展示 */
+        .skills {
+            padding: 100px 60px;
+            background: linear-gradient(180deg, transparent, rgba(26, 31, 46, 0.5), transparent);
+        }
+
+        .skills-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .skill-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .skill-card p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .skill-level {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .level-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--secondary-bg);
+            border: 2px solid var(--accent-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .level-dot.active {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        /* 项目展示 */
+        .projects {
+            padding: 100px 60px;
+        }
+
+        .projects-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 20px 50px rgba(0, 212, 255, 0.2);
+        }
+
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 23, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.5);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+
+        .project-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .project-content p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .project-tag {
+            padding: 4px 12px;
+            background: var(--primary-bg);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border: 1px solid var(--border-glow);
+        }
+
+        /* 联系方式 */
+        .contact {
+            padding: 100px 60px;
+            background: linear-gradient(180deg, transparent, rgba(26, 31, 46, 0.5), transparent);
+        }
+
+        .contact-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .contact-info h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .contact-info p {
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-dim);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item:hover {
+            color: var(--accent-cyan);
+        }
+
+        .contact-item span:first-child {
+            font-size: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gradient-1);
+            border-color: transparent;
+            transform: translateY(-5px) rotate(10deg);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .contact-form {
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--secondary-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px 40px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        /* 页脚 */
+        footer {
+            padding: 40px 60px;
+            background: var(--secondary-bg);
+            border-top: 1px solid var(--border-glow);
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+        }
+
+        footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-tags {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .radar-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .about,
+            .skills,
+            .projects,
+            .contact {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .radar-container {
+                width: 280px;
+                height: 280px;
+            }
+
+            .radar-skill {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 动画类 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-cyan);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子背景 -->
+    <canvas id="particles-canvas"></canvas>
+    <div class="grid-overlay"></div>
+
+    <!-- 导航栏 -->
+    <nav id="navbar">
+        <a href="#" class="logo">YB</a>
+        <ul class="nav-links">
+            <li><a href="#about">关于</a></li>
+            <li><a href="#skills">技能</a></li>
+            <li><a href="#projects">作品</a></li>
+            <li><a href="#contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>闫宝文</h1>
+                <div class="subtitle">
+                    <span class="typewriter" id="typewriter"></span>
+                </div>
+                <div class="hero-tags">
+                    <span class="tag">🎨 PS设计</span>
+                    <span class="tag">🦏 犀牛建模</span>
+                    <span class="tag">💻 C语言开发</span>
+                    <span class="tag">🔧 硬件设计</span>
+                </div>
+                <p style="color: var(--text-dim); font-size: 1.1rem; max-width: 500px;">
+                    来自陕西西安，专注于跨界设计开发领域，将创意与技术完美融合
+                </p>
+            </div>
+            <div class="hero-visual">
+                <div class="radar-container">
+                    <div class="radar-bg"></div>
+                    <div class="scan-line"></div>
+                    <div class="radar-skill">🎨</div>
+                    <div class="radar-skill">🦏</div>
+                    <div class="radar-skill">💻</div>
+                    <div class="radar-skill">🔧</div>
+                    <div class="radar-skill">⚡</div>
+                    <div class="radar-skill">🚀</div>
+                    <div class="radar-center">宝文</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section class="about" id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-content">
+            <div class="about-info animate-on-scroll">
+                <h3>设计师 & 开发者</h3>
+                <p>
+                    我是一名来自陕西西安的跨领域创意工作者，热衷于将艺术审美与技术能力相结合，
+                    创造出既有设计感又具备功能性的作品。
+                </p>
+                <p>
+                    熟练掌握 Photoshop 进行视觉设计和图像处理，运用 Rhino 进行精密的3D建模和工业设计，
+                    同时具备 C 语言编程能力，能够实现软硬件结合的创新项目。在嘉立创平台上完成过多项 PCB 设计作品。
+                </p>
+                <p>
+                    我的目标是成为一个连接设计与技术的桥梁，用跨界的思维解决复杂的问题。
+                </p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">4+</span>
+                        <span class="stat-label">专业技能</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">项目作品</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">年经验</span>
+                    </div>
+                </div>
+            </div>
+            <div class="skills-chart animate-on-scroll">
+                <div class="skill-bar">
+                    <div class="skill-header">
+                        <span class="skill-name">Adobe Photoshop</span>
+                        <span class="skill-percent">92%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" data-width="92"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-header">
+                        <span class="skill-name">Rhinoceros 3D</span>
+                        <span class="skill-percent">88%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" data-width="88"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-header">
+                        <span class="skill-name">C 语言编程</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" data-width="85"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-header">
+                        <span class="skill-name">嘉立创 PCB 设计</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" data-width="80"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-header">
+                        <span class="skill-name">创意设计</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <div class="skill-track">
+                        <div class="skill-fill" data-width="90"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示 -->
+    <section class="skills" id="skills">
+        <h2 class="section-title">核心技能</h2>
+        <div class="skills-grid">
+            <div class="skill-card animate-on-scroll">
+                <span class="skill-icon">🎨</span>
+                <h3>Photoshop 设计</h3>
+                <p>精通图像处理、海报设计、UI界面设计、包装设计等，拥有出色的视觉创意和色彩把控能力</p>
+                <div class="skill-level">
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                </div>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <span class="skill-icon">🦏</span>
+                <h3>Rhinoceros 建模</h3>
+                <p>专业的3D建模能力，擅长工业产品设计、精密曲面建模、渲染出图，可实现复杂几何形态</p>
+                <div class="skill-level">
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot"></span>
+                </div>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <span class="skill-icon">💻</span>
+                <h3>C 语言开发</h3>
+                <p>系统级编程能力，掌握嵌入式开发、数据结构、算法设计，能够软硬件协同开发</p>
+                <div class="skill-level">
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot"></span>
+                </div>
+            </div>
+            <div class="skill-card animate-on-scroll">
+                <span class="skill-icon">🔧</span>
+                <h3>嘉立创 PCB</h3>
+                <p>电路板设计与制作，从原理图绘制到 PCB 布局布线，熟悉电子元器件选型和硬件调试</p>
+                <div class="skill-level">
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot active"></span>
+                    <span class="level-dot"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示 -->
+    <section class="projects" id="projects">
+        <h2 class="section-title">精选作品</h2>
+        <div class="projects-grid">
+            <div class="project-card animate-on-scroll">
+                <div class="project-image">
+                    🎨
+                    <div class="project-overlay">
+                        <button class="project-btn">👁</button>
+                        <button class="project-btn">↗</button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">平面设计</span>
+                    <h3>品牌视觉系统设计</h3>
+                    <p>为科技公司打造完整的品牌视觉识别系统，包括logo、海报、宣传物料等</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Photoshop</span>
+                        <span class="project-tag">品牌设计</span>
+                        <span class="project-tag">VI系统</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-image">
+                    🦏
+                    <div class="project-overlay">
+                        <button class="project-btn">👁</button>
+                        <button class="project-btn">↗</button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">工业设计</span>
+                    <h3>智能穿戴设备外观</h3>
+                    <p>设计具有未来感的智能手环外观，融合人体工程学和时尚美学</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Rhino</span>
+                        <span class="project-tag">3D建模</span>
+                        <span class="project-tag">渲染</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-image">
+                    💻
+                    <div class="project-overlay">
+                        <button class="project-btn">👁</button>
+                        <button class="project-btn">↗</button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">软件开发</span>
+                    <h3>嵌入式控制系统</h3>
+                    <p>基于 STM32 的电机控制系统，实现精确的速度和位置控制算法</p>
+                    <div class="project-tags">
+                        <span class="project-tag">C语言</span>
+                        <span class="project-tag">STM32</span>
+                        <span class="project-tag">嵌入式</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-image">
+                    🔧
+                    <div class="project-overlay">
+                        <button class="project-btn">👁</button>
+                        <button class="project-btn">↗</button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">硬件设计</span>
+                    <h3>物联网传感器模块</h3>
+                    <p>设计多合一环境监测传感器 PCB，支持温度、湿度、PM2.5监测</p>
+                    <div class="project-tags">
+                        <span class="project-tag">嘉立创</span>
+                        <span class="project-tag">PCB</span>
+                        <span class="project-tag">物联网</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-image">
+                    🎨
+                    <div class="project-overlay">
+                        <button class="project-btn">👁</button>
+                        <button class="project-btn">↗</button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">UI/UX</span>
+                    <h3>移动应用界面设计</h3>
+                    <p>设计科技感十足的智能家居控制APP界面，注重用户体验和交互流畅性</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Photoshop</span>
+                        <span class="project-tag">UI设计</span>
+                        <span class="project-tag">APP</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card animate-on-scroll">
+                <div class="project-image">
+                    🦏
+                    <div class="project-overlay">
+                        <button class="project-btn">👁</button>
+                        <button class="project-btn">↗</button>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-category">3D打印</span>
+                    <h3>定制化耳机外壳</h3>
+                    <p>根据人耳扫描数据定制设计的3D打印耳机外壳，实现完美贴合</p>
+                    <div class="project-tags">
+                        <span class="project-tag">Rhino</span>
+                        <span class="project-tag">3D打印</span>
+                        <span class="project-tag">人体工程</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">联系我</h2>
+        <div class="contact-content">
+            <div class="contact-info animate-on-scroll">
+                <h3>开启合作之旅</h3>
+                <p>
+                    无论是设计项目、开发需求还是技术咨询，我都非常乐意与您交流。
+                    期待与您的合作！
+                </p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>陕西 西安</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>yanbaowen@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+86 XXX XXXX XXXX</span>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link">📧</a>
+                    <a href="#" class="social-link">💬</a>
+                    <a href="#" class="social-link">📷</a>
+                    <a href="#" class="social-link">🐙</a>
+                </div>
+            </div>
+            <form class="contact-form animate-on-scroll">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" placeholder="请输入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" placeholder="请输入您的邮箱" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">留言</label>
+                    <textarea id="message" name="message" placeholder="请输入您的留言内容..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">发送消息 ✨</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2024 闫宝文. 用 ❤️ 和代码构建 | <a href="#">陕ICP备XXXXXXXX号</a></p>
+    </footer>
+
+    <script>
+        // 粒子背景
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+                this.color = 'rgba(0, 212, 255, 0.5)';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x > canvas.width || this.x < 0) this.vx *= -1;
+                if (this.y > canvas.height || this.y < 0) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(100, Math.floor((canvas.width * canvas.height) / 15000));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            const maxDistance = 150;
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < maxDistance) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${0.2 - distance / maxDistance * 0.2})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+
+            connectParticles();
+            requestAnimationFrame(animateParticles);
+        }
+
+        resizeCanvas();
+        initParticles();
+        animateParticles();
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            initParticles();
+        });
+
+        // 打字机效果
+        const typewriterText = [
+            '跨领域设计师',
+            '创意开发者',
+            '技术实现者',
+            '创新制造者'
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function typewriter() {
+            const currentText = typewriterText[textIndex];
+
+            if (isDeleting) {
+                typewriterElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % typewriterText.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(typewriter, typeSpeed);
+        }
+
+        typewriter();
+
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 滚动动画
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+        const skillFills = document.querySelectorAll('.skill-fill');
+
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+
+                    // 如果是技能条，触发动画
+                    if (entry.target.classList.contains('skill-fill')) {
+                        const width = entry.target.getAttribute('data-width');
+                        entry.target.style.width = width + '%';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        animateElements.forEach(el => observer.observe(el));
+
+        // 表单提交
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = this.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+
+            btn.textContent = '发送中... ⏳';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = '发送成功 ✓';
+                btn.style.background = 'linear-gradient(135deg, #4caf50, #45a049)';
+
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    this.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 雷达图悬停效果
+        const radarSkills = document.querySelectorAll('.radar-skill');
+        radarSkills.forEach(skill => {
+            skill.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.3)';
+                this.style.zIndex = '10';
+            });
+            skill.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.zIndex = '';
+            });
+        });
+    </script>
+</body>
+</html>
